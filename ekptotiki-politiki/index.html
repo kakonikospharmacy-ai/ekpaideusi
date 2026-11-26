@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Εκπαίδευση φαρμακείου: Εκπτωτική πολιτική</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@600;700;800&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d2c40; --teal:#23879a; --teal-soft:#e3f1f3; --coral:#e8495f; --amber:#b8650a; --amber-soft:#fdf0e1;
+  --bg:#f5f8f9; --surface:#fff; --fg:#0d2c40; --muted:#4f6676; --line:#d5e1e6;
+  --ok:#1d7a4f; --ok-soft:#e5f4ec; --bad:#c23a4c; --bad-soft:#fbe9ec;
+  --display:"Commissioner","Noto Sans",system-ui,sans-serif;
+  --body:"Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --navy:#cfe6ee; --teal:#4fb7c7; --teal-soft:#123a45; --coral:#ff7084; --amber:#f4a64a; --amber-soft:#3a2810;
+  --bg:#0a1a24; --surface:#102634; --fg:#e4eff3; --muted:#9db3bf; --line:#22404f;
+  --ok:#5fd09a; --ok-soft:#113626; --bad:#ff8193; --bad-soft:#3d1820; color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;margin:0}
+.wrap{max-width:880px;margin:0 auto;padding:16px 14px 48px}
+h1,h2,h3{font-family:var(--display);color:var(--navy);margin:0;line-height:1.2}
+h1{font-size:clamp(1.55rem,5vw,2.3rem);font-weight:800}
+h2{font-size:clamp(1.2rem,3.5vw,1.5rem)}
+h3{font-size:1.05rem}
+p{margin:0}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.muted{color:var(--muted)}
+.demo{background:var(--amber-soft);border:1px dashed var(--amber);color:var(--fg);border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.step{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);font-family:var(--display);font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.step b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--line);color:var(--fg);font-size:.72rem}
+.step.on{border-color:var(--teal);color:var(--fg)} .step.on b{background:var(--teal);color:#fff}
+.step.done b{background:var(--ok);color:#fff}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,4vw,28px)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.callout{border-left:4px solid var(--teal);background:var(--teal-soft);padding:12px 14px;border-radius:0 10px 10px 0}
+label{font-weight:600;font-size:.92rem;display:block;margin-bottom:6px}
+input[type=text],select{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.err{color:var(--bad);font-size:.9rem}
+button{font:inherit;cursor:pointer}
+.btn{font-family:var(--display);font-weight:700;border-radius:10px;padding:11px 18px;border:1px solid var(--teal);background:var(--teal);color:#fff}
+.btn.ghost{background:transparent;color:var(--teal)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.between{justify-content:space-between}
+/* quiz */
+.qcount{font-size:.85rem;color:var(--muted);font-family:var(--display);font-weight:600}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:12px;padding:12px 14px}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt:disabled{cursor:default}
+.opt.chosen{border-color:var(--teal);background:var(--teal-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt .tag{font-weight:700;font-family:var(--display);margin-right:6px}
+.opt .ex{display:block;font-style:italic;font-size:.88rem;color:var(--muted);margin-top:6px}
+.verdict{font-weight:700;font-family:var(--display)}
+.verdict.ok{color:var(--ok)} .verdict.no{color:var(--bad)}
+.opt.idk{border-style:dashed;color:var(--muted)}
+/* slides */
+.slide{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:clamp(16px,4vw,28px);min-height:340px;display:flex;flex-direction:column;gap:12px}
+.slide ul{margin:0;padding-left:1.2em} .slide li{margin:4px 0}
+.slide .big{font-size:1.05rem}
+.pbar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.pbar>i{display:block;height:100%;background:var(--teal);width:0}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.thumbs button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-weight:700;font-size:.8rem}
+.thumbs button.seen{background:var(--teal-soft);border-color:var(--teal)}
+.thumbs button.cur{background:var(--teal);color:#fff;border-color:var(--teal)}
+table.t{width:100%;border-collapse:collapse;font-size:.82rem}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}
+table.t th{background:var(--teal);color:#fff;font-family:var(--display)}
+.scroll{overflow-x:auto}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.8rem;font-weight:700;font-family:var(--display)}
+.pill.g{background:var(--ok-soft);color:var(--ok)} .pill.r{background:var(--bad-soft);color:var(--bad)} .pill.b{background:var(--teal-soft);color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.85rem;background:var(--bg)}
+/* done */
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:70px 1fr 48px;gap:10px;align-items:center;font-size:.9rem}
+.bar .track{height:14px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar .track i{display:block;height:100%}
+.good{border:2px solid var(--ok);background:var(--ok-soft);border-radius:12px;padding:14px}
+.warn{border:2px solid var(--amber);background:var(--amber-soft);border-radius:12px;padding:14px}
+pre.msg{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:.85rem;margin:0}
+.rev{border-top:1px solid var(--line);padding-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="demo">🧪 <b>DEMO για έλεγχο</b> – δεν έχει σταλεί ακόμα στο προσωπικό.</div>
+  <div class="rail" id="rail"></div>
+
+  <!-- 1. Στοιχεία -->
+  <section id="v-start" class="panel stack">
+    <div class="eyebrow">Εκπαίδευση φαρμακείου</div>
+    <h1>Εκπτωτική πολιτική φαρμακείου</h1>
+    <p>Εκπαιδευτική παρουσίαση για την εκπτωτική μας πολιτική: τι έκπτωση δίνουμε στο ταμείο, σε καρτούχους και μη, ποια προϊόντα δεν έχουν έκπτωση και τι ισχύει στις έκτακτες παραγγελίες. Βασίζεται στη Διαδικασία 009-04 και στις Οδηγίες Ο1_009-04 και Ο02_102-02.</p>
+    <p>Τα κουίζ είναι <b>αυτοαξιολόγηση</b>, όχι εξέταση. Η σειρά είναι: πρώτα ένα σύντομο κουίζ για να δούμε τι ξέρετε ήδη, μετά η παρουσίαση, μετά το ίδιο κουίζ ξανά για να φανεί η πρόοδός σας. Χρειάζονται περίπου 15 λεπτά.</p>
+    <div class="callout">Στο τέλος πατάτε <b>«Αντιγραφή μηνύματος»</b> και το επικολλάτε ως απάντηση στο thread της ανάρτησης στο <b>#εκπαίδευση</b>.</div>
+    <div><label for="nm">Ονοματεπώνυμο</label><input type="text" id="nm" autocomplete="name" placeholder="π.χ. Μαρία Παπαδοπούλου"></div>
+    <div><label for="dp">Τμήμα</label>
+      <select id="dp"><option value="">— Επιλέξτε —</option><option>Rx</option><option>Log</option><option>Lab</option><option>ΔΚΛ</option><option>E-Shop</option><option>Quality</option><option>Consult</option></select></div>
+    <p class="err" id="e-start" hidden>Συμπληρώστε όνομα και επώνυμο και επιλέξτε τμήμα.</p>
+    <div class="row"><button class="btn" id="b-start">Ξεκινάμε με το αρχικό κουίζ</button></div>
+  </section>
+
+  <!-- 2. Αρχικό κουίζ -->
+  <section id="v-pre" class="panel stack" hidden>
+    <div class="eyebrow">Αρχικό κουίζ – τι ξέρετε ήδη</div>
+    <p class="muted">Δεν θα δείτε αν απαντήσατε σωστά – αυτό γίνεται στο τελικό κουίζ. Αν δεν ξέρετε, επιλέξτε «Δεν ξέρω».</p>
+    <div class="qcount" id="pre-c"></div>
+    <h2 id="pre-q"></h2>
+    <div class="opts" id="pre-o"></div>
+  </section>
+  <section id="v-pre-done" class="panel stack" hidden>
+    <h2>Το αρχικό σας σκορ αποθηκεύτηκε</h2>
+    <p>Τώρα δείτε την παρουσίαση. Μετά θα κάνετε το ίδιο κουίζ ξανά και θα δείτε τις σωστές απαντήσεις με εξηγήσεις.</p>
+    <div class="row"><button class="btn" id="b-toslides">Στην παρουσίαση</button></div>
+  </section>
+
+  <!-- 3. Παρουσίαση -->
+  <section id="v-slides" class="stack" hidden>
+    <div class="row between"><span class="qcount" id="sl-c"></span><span class="qcount" id="sl-left"></span></div>
+    <div class="pbar"><i id="sl-bar"></i></div>
+    <div id="sl" class="slide" aria-live="polite"></div>
+    <div class="row between">
+      <button class="btn ghost" id="sl-prev">← Προηγούμενη</button>
+      <button class="btn" id="sl-next">Επόμενη →</button>
+    </div>
+    <div class="thumbs" id="sl-th"></div>
+    <div class="row"><button class="btn" id="b-topost" disabled>Στο τελικό κουίζ</button><span class="muted" id="sl-hint">Δείτε όλες τις διαφάνειες για να ξεκλειδώσει.</span></div>
+  </section>
+
+  <!-- 4. Τελικό κουίζ -->
+  <section id="v-post" class="panel stack" hidden>
+    <div class="eyebrow">Τελικό κουίζ</div>
+    <div class="qcount" id="post-c"></div>
+    <h2 id="post-q"></h2>
+    <div class="opts" id="post-o"></div>
+    <p class="verdict" id="post-v" hidden></p>
+    <div class="row"><button class="btn" id="post-n" hidden>Επόμενη ερώτηση</button></div>
+  </section>
+
+  <!-- 5. Ολοκλήρωση -->
+  <section id="v-done" class="panel stack" hidden>
+    <div class="eyebrow">Ολοκλήρωση</div>
+    <h2>Η πρόοδός σας</h2>
+    <div class="bars">
+      <div class="bar"><span>Πριν</span><span class="track"><i id="d-b1" style="background:var(--muted)"></i></span><b id="d-p1"></b></div>
+      <div class="bar"><span>Μετά</span><span class="track"><i id="d-b2" style="background:var(--teal)"></i></span><b id="d-p2"></b></div>
+    </div>
+    <p class="verdict" id="d-prog"></p>
+    <div id="d-res"></div>
+    <h3>Μήνυμα ολοκλήρωσης</h3>
+    <pre class="msg" id="d-msg"></pre>
+    <div class="row"><button class="btn" id="b-copy">Αντιγραφή μηνύματος</button><span class="muted" id="copied" hidden>Αντιγράφηκε ✔ – επικολλήστε το στο thread του #εκπαίδευση.</span></div>
+    <div class="row"><button class="btn ghost" id="b-rewatch">Ξαναδές την παρουσίαση</button><button class="btn ghost" id="b-retry">Κάνε ξανά το τελικό κουίζ</button></div>
+    <h3>Οι απαντήσεις σας στο τελικό κουίζ</h3>
+    <div id="d-rev" class="stack"></div>
+  </section>
+</div>
+
+<script>
+const TOPIC="Εκπτωτική πολιτική φαρμακείου";
+const KEY="ekp-ekptotiki-politiki-v1";
+const PASS=65;
+const SLIDES=[
+`<div class="eyebrow">Εκπαίδευση φαρμακείου</div><h1>Εκπτωτική πολιτική φαρμακείου</h1>
+<p class="big">Όταν όλοι εφαρμόζουμε την ίδια πολιτική, ο πελάτης βλέπει ένα συνεπές φαρμακείο και εμείς δουλεύουμε με σιγουριά.</p>
+<div class="chips"><span>Διαδικασία 009-04</span><span>Οδηγία για Μάρκες Ο1_009-04</span><span>Οδηγία Έκτακτων Ο02_102-02</span></div>`,
+`<h2>4 κανόνες που ισχύουν πάντα</h2><ul class="big">
+<li>Οι εκπτώσεις υπολογίζονται στην <b>ΕΛΤ</b> (Εμπορική Λιανική Τιμή).</li>
+<li>Οι εκπτώσεις <b>δεν προστίθενται</b>. Κάθε προϊόν παίρνει μία έκπτωση.</li>
+<li>Αν υπάρχει <b>προσφορά φαρμακείου</b>, ισχύει η τιμή της προσφοράς – όχι 10% ή 20%.</li>
+<li>Η <b>Οδηγία για Μάρκες</b> υπερισχύει: όπου μια μάρκα έχει άλλη έκπτωση ή εξαίρεση, ακολουθούμε την Οδηγία.</li></ul>`,
+`<h2>Ο πίνακας του ταμείου</h2><div class="scroll"><table class="t">
+<tr><th>Κατηγορία</th><th>Χωρίς κάρτα</th><th>Κάρτα, 1 τεμ.</th><th>Κάρτα, 2+ τεμ.</th></tr>
+<tr><td>Συμπληρώματα</td><td>10%</td><td>10%</td><td>20%</td></tr>
+<tr><td>ΔΚΛ</td><td>10%</td><td>10%</td><td>20%</td></tr>
+<tr><td>Πόδια (λίμες κ.λπ.)</td><td>Χωρίς</td><td>10%*</td><td>10%*</td></tr>
+<tr><td>Βρεφική φροντίδα</td><td colspan="3">Βλ. Οδηγία για Μάρκες</td></tr>
+<tr><td>Προσφορά φαρμακείου</td><td colspan="3">Τιμή προσφοράς</td></tr></table></div>
+<p class="muted">* με εξαιρέσεις της Οδηγίας· τα πόδια δεν παίρνουν ποτέ 20%. Ο καρτούχος κερδίζει και πόντους σε κάθε αγορά (όφελος περίπου 5%).</p>`,
+`<h2>Πότε ο καρτούχος παίρνει 20%</h2><ul class="big">
+<li>Με <b>2 ή περισσότερα</b> προϊόντα της <b>ίδιας κατηγορίας</b>: 2 συμπληρώματα ή 2 ΔΚΛ.</li>
+<li>1 συμπλήρωμα + 1 ΔΚΛ = <b>10% στο καθένα</b>… εκτός αν είναι της <b>ίδιας εταιρείας</b>: τότε 20% και στα δύο.</li>
+<li>Η κατηγορία <b>πόδια δεν παίρνει ποτέ 20%</b>.</li>
+<li>Cerave, Eubos, Helenvita, Sebamed, Pharmasept για τα πόδια: μετρούν για το 20% του ΔΚΛ, αλλά το προϊόν ποδιών παίρνει έως 10%.</li></ul>`,
+`<h2>Χωρίς έκπτωση – για κανέναν πελάτη</h2><ul class="big">
+<li>Κλινική διατροφή (π.χ. Fortimel)</li>
+<li>Βρεφική και παιδική διατροφή (π.χ. Hipp, Almiron)</li>
+<li>Προϊόντα με κουπόνι ΕΟΦ</li>
+<li>Προϊόντα στον πίσω χώρο της παραλαβής</li>
+<li>Μάρκες: SkinCeuticals, Caudalie, Kocostar, Kimoco, Beauty of Joseon</li>
+<li>Ειδικά προϊόντα ματιών, αυτιών και μύτης (επόμενη διαφάνεια)</li></ul>`,
+`<h2>Μάτια, αυτιά, μύτη</h2>
+<p>Κολλύρια, οφθαλμικές αλοιφές, ρινικές πλύσεις, ωτικά και Tonimer <b>δεν έχουν έκπτωση</b>, ούτε στις έκτακτες.</p>
+<div class="chips"><span>Hylo</span><span>OptoFresh</span><span>Optonic</span><span>Hylopan</span><span>Hyalovet</span><span>RefreshPlus</span><span>Tonimer</span><span>Nozalys</span><span>Otosan</span><span>Athomer</span><span>MinOtik</span><span>Unisept Otic</span><span>ωτοασπίδες</span></div>
+<p><span class="pill g">Με έκπτωση</span> Physiomer, Sinomarin, Frezymar.</p>
+<p class="muted">Προϊόν που δεν είναι στη λίστα: έχει έκπτωση μόνο αν έχει default 10% στο σύστημα.</p>`,
+`<h2>Μάρκες με ειδική έκπτωση</h2>
+<p><span class="pill b">20% μόνιμη για όλους</span> Bepanthol, Eva, Mollers, QNT, Always</p>
+<p><span class="pill b">10% μόνο με κάρτα</span> Avent, Chicco, Dr. Brown, Nuk, Gehwol, Podia, Scholl, Beauty Spring</p>
+<p class="muted">Βρεφικά αναλώσιμα (μπατονέτες, βαμβάκι, επιθέματα στήθους) δεν έχουν 10%.</p>
+<p><span class="pill b">Μόνο 10%</span> Thank You Farmer – χωρίς 20%, ούτε για καρτούχους.</p>
+<p class="muted">Η πλήρης λίστα είναι στην Οδηγία για Μάρκες Ο1_009-04.</p>`,
+`<h2>Έκτακτες παραγγελίες – η έκπτωση</h2><div class="scroll"><table class="t">
+<tr><th>Προϊόν</th><th>Μη καρτούχος</th><th>Καρτούχος</th></tr>
+<tr><td>Έχει default 10%</td><td>10%</td><td>10% · 20% με 2+ ίδιας κατηγορίας, αν είναι γνωστή εταιρεία που έχουμε σε απόθεμα</td></tr>
+<tr><td>Χωρίς default 10%, από ΠΡΟΦΑΡΜ με έκπτωση 7% σε εμάς</td><td>10%</td><td>10% (ποτέ 20%)</td></tr>
+<tr><td>Χωρίς default 10% (όλα τα άλλα)</td><td>Χωρίς</td><td>Χωρίς</td></tr>
+<tr><td>Ταινίες σακχάρου, βρεφικές φόρμουλες, κλινική διατροφή, συμπληρώματα γονιμότητας, μάτια/αυτιά/μύτη</td><td>Χωρίς</td><td>Χωρίς</td></tr></table></div>
+<p class="muted">Τα ίδια ισχύουν και όταν ο πελάτης προπληρώνει τεμάχιο που δεν έχουμε (οφειλόμενο).</p>`,
+`<h2>Έκτακτες – η επικοινωνία</h2><ol class="big">
+<li>Λέμε στον πελάτη ότι το προϊόν δεν είναι άμεσα διαθέσιμο και η τιμή μπορεί να διαφέρει.</li>
+<li>Ελέγχουμε τελική τιμή και έκπτωση.</li>
+<li>Ενημερώνουμε τον πελάτη για την τελική τιμή.</li>
+<li><b>Προχωράμε μόνο αν συμφωνήσει.</b></li></ol>
+<div class="callout">Αμφιβολία; Ρωτάμε τον <b>Υπεύθυνο φαρμακείου</b> πριν δώσουμε τιμή. Μόνο εκείνος μπορεί να εγκρίνει έκπτωση εκτός κανόνων, π.χ. για να είμαστε ανταγωνιστικοί σε ένα ιατροτεχνολογικό.</div>`,
+`<h2>Παραδείγματα ταμείου</h2><ul>
+<li>Μη καρτούχος, 2 συμπληρώματα → <b>10%</b> σε καθένα.</li>
+<li>Καρτούχος, 2 συμπληρώματα → <b>20%</b> και στα δύο.</li>
+<li>Καρτούχος, 1 συμπλήρωμα + 1 ΔΚΛ διαφορετικών εταιρειών → <b>10%</b> σε καθένα.</li>
+<li>Καρτούχος, ΔΚΛ σε προσφορά → <b>τιμή προσφοράς</b>.</li>
+<li>Λίμα: μη καρτούχος <b>χωρίς</b>, καρτούχος <b>10%</b>.</li>
+<li>Καρτούχος, 1 ΔΚΛ + Cerave για τα πόδια → ΔΚΛ <b>20%</b>, πόδια <b>10%</b>.</li></ul>`
+];
+const Q=[
+{q:"Πελάτης χωρίς κάρτα αγοράζει 2 συμπληρώματα διατροφής. Τι έκπτωση παίρνει;",o:[
+["10% σε καθένα",1,"Σωστό. Ο μη καρτούχος έχει 10% σε συμπληρώματα και ΔΚΛ, ανεξάρτητα από την ποσότητα."],
+["20% σε καθένα",0,"Το 20% για 2+ προϊόντα ισχύει μόνο για καρτούχους."],
+["Καμία έκπτωση",0,"Τα συμπληρώματα έχουν 10% για όλους τους πελάτες."],
+["10% μόνο στο ένα",0,"Το 10% ισχύει σε κάθε προϊόν, όχι σε ένα μόνο."]]},
+{q:"Καρτούχος αγοράζει 1 συμπλήρωμα και 1 προϊόν ΔΚΛ από διαφορετικές εταιρείες. Τι έκπτωση παίρνει;",o:[
+["10% σε καθένα",1,"Σωστό. Είναι διαφορετικές κατηγορίες και διαφορετικές εταιρείες, άρα δεν ισχύει το 20%."],
+["20% και στα δύο",0,"Το 20% θέλει 2 προϊόντα της ίδιας κατηγορίας ή της ίδιας εταιρείας."],
+["20% μόνο στο ΔΚΛ",0,"Το ΔΚΛ είναι μόνο του στην κατηγορία του, άρα 10%."],
+["Καμία έκπτωση",0,"Και τα δύο έχουν 10% για καρτούχους."]]},
+{q:"Καρτούχος αγοράζει 1 ΔΚΛ και 1 κρέμα ποδιών Cerave. Τι έκπτωση παίρνει;",o:[
+["ΔΚΛ 20%, κρέμα ποδιών 10%",1,"Σωστό. Η Cerave μετρά για το 20% του ΔΚΛ, αλλά η κατηγορία πόδια δεν παίρνει ποτέ 20%."],
+["20% και στα δύο",0,"Η κατηγορία πόδια δεν παίρνει ποτέ 20%."],
+["10% σε καθένα",0,"Αυτό ισχύει για μάρκα ποδιών όπως Scholl ή Gehwol. Η Cerave μετρά για το 20% του ΔΚΛ."],
+["ΔΚΛ 10%, κρέμα ποδιών καμία",0,"Ο καρτούχος έχει 10% στα πόδια."]]},
+{q:"Καρτούχος παίρνει 2 προϊόντα ΔΚΛ που έχουν ήδη προσφορά φαρμακείου. Τι πληρώνει;",o:[
+["Την τιμή της προσφοράς",1,"Σωστό. Οι εκπτώσεις δεν προστίθενται: όταν υπάρχει προσφορά, δεν πάμε σε 10% ή 20%."],
+["Προσφορά και επιπλέον 20%",0,"Οι εκπτώσεις δεν προστίθενται μεταξύ τους."],
+["20% αντί για την προσφορά",0,"Ακολουθούμε την προσφορά που έχει ορίσει το φαρμακείο."],
+["Προσφορά και επιπλέον 10%",0,"Οι εκπτώσεις δεν προστίθενται μεταξύ τους."]]},
+{q:"Πελάτης χωρίς κάρτα αγοράζει μια λίμα Scholl. Τι έκπτωση παίρνει;",o:[
+["Καμία έκπτωση",1,"Σωστό. Τα πόδια δεν έχουν έκπτωση για μη καρτούχους· η Scholl έχει 10% μόνο με κάρτα."],
+["10%",0,"Το 10% στη Scholl ισχύει μόνο με κάρτα πελάτη."],
+["20%",0,"Η κατηγορία πόδια δεν παίρνει ποτέ 20%."],
+["5% σε πόντους",0,"Πόντους κερδίζουν μόνο οι καρτούχοι."]]},
+{q:"Ποιο από αυτά τα προϊόντα ΔΕΝ έχει έκπτωση;",o:[
+["Κολλύριο Hylo",1,"Σωστό. Τα ειδικά προϊόντα ματιών, αυτιών και μύτης όπως τα Hylo δεν έχουν έκπτωση."],
+["Ρινικό Physiomer",0,"Το Physiomer έχει κανονικά έκπτωση."],
+["Συμπλήρωμα Solgar",0,"Η Solgar έχει default 10%."],
+["Κρέμα Apivita",0,"Η Apivita έχει default 10%."]]},
+{q:"Τι έκπτωση έχουν τα Bepanthol;",o:[
+["20% μόνιμη για όλους τους πελάτες",1,"Σωστό. Bepanthol, Eva, Mollers, QNT και Always έχουν μόνιμη έκπτωση 20% για όλους."],
+["10% μόνο με κάρτα",0,"Αυτό ισχύει για μάρκες όπως Avent, Chicco, Scholl."],
+["Καμία έκπτωση",0,"Τα Bepanthol έχουν μόνιμη έκπτωση 20%."],
+["10% για όλους",0,"Η έκπτωση στα Bepanthol είναι 20%."]]},
+{q:"Έκτακτη παραγγελία: πελάτης χωρίς κάρτα ζητά προϊόν που έχει default 10% στο σύστημα. Τι έκπτωση παίρνει;",o:[
+["10%",1,"Σωστό. Στις έκτακτες όλοι, καρτούχοι και μη, έχουν 10% αν το προϊόν έχει default 10%."],
+["Καμία έκπτωση",0,"Με default 10% ισχύει 10% και για μη καρτούχους."],
+["20%",0,"Το 20% είναι μόνο για καρτούχους με 2+ προϊόντα."],
+["Ό,τι κρίνει ο συνάδελφος",0,"Η έκπτωση ορίζεται από την οδηγία. Σε αμφιβολία ρωτάμε τον Υπεύθυνο φαρμακείου."]]},
+{q:"Έκτακτη παραγγελία: προϊόν χωρίς default 10% που ΔΕΝ το παίρνουμε από ΠΡΟΦΑΡΜ. Τι έκπτωση γίνεται;",o:[
+["Καμία έκπτωση",1,"Σωστό. Προϊόντα χωρίς default 10% δεν έχουν έκπτωση, εκτός από όσα της ΠΡΟΦΑΡΜ με έκπτωση 7% σε εμάς."],
+["10% για όλους",0,"Το 10% χωρίς default γίνεται μόνο σε προϊόντα ΠΡΟΦΑΡΜ με έκπτωση 7%."],
+["10% μόνο για καρτούχους",0,"Χωρίς default 10% δεν έχει έκπτωση ούτε για καρτούχους."],
+["7%",0,"Το 7% είναι η έκπτωση που κάνει η ΠΡΟΦΑΡΜ σε εμάς, όχι έκπτωση στον πελάτη."]]},
+{q:"Τι κάνουμε πριν δώσουμε μια έκτακτη παραγγελία;",o:[
+["Λέμε στον πελάτη την τελική τιμή και προχωράμε μόνο αν συμφωνήσει",1,"Σωστό. Ο πελάτης πρέπει να ξέρει από πριν τι θα πληρώσει."],
+["Την παραγγέλνουμε και του λέμε την τιμή στην παραλαβή",0,"Η τιμή λέγεται πριν την παραγγελία, για να μην υπάρξει έκπληξη."],
+["Του στέλνουμε SMS μόνο όταν έρθει",0,"Το SMS είναι για την παραλαβή. Η τιμή συμφωνείται πριν."],
+["Του δίνουμε 20% για να μην παραπονεθεί",0,"Η έκπτωση ορίζεται από την οδηγία, όχι για να καλύψουμε την αναμονή."]]}
+];
+const STEPS=["Στοιχεία","Αρχικό κουίζ","Παρουσίαση","Τελικό κουίζ","Ολοκλήρωση"];
+let S={preOrder:null,step:0,name:"",dept:"",pre:[],preDone:false,seen:[],slide:0,postOrder:null,post:[],postFirst:null,retries:0,doneAt:null};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x)S=Object.assign(S,x)}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const pct=(a,b)=>Math.round(100*a/b);
+function rail(){$("rail").innerHTML=STEPS.map((s,i)=>`<span class="step ${i===S.step?"on":""} ${i<S.step?"done":""}"><b>${i<S.step?"✓":i+1}</b>${s}</span>`).join("")}
+function show(v){["v-start","v-pre","v-pre-done","v-slides","v-post","v-done"].forEach(x=>$(x).hidden=x!==v);rail();window.scrollTo(0,0)}
+function go(){
+  if(S.step===0) show("v-start");
+  else if(S.step===1){ if(S.preDone) show("v-pre-done"); else {show("v-pre");renderPre()} }
+  else if(S.step===2){show("v-slides");renderSlide()}
+  else if(S.step===3){show("v-post");renderPost()}
+  else {show("v-done");renderDone()}
+}
+// start
+$("b-start").onclick=()=>{const n=$("nm").value.trim(),d=$("dp").value;
+  if(n.split(/\s+/).length<2||!d){$("e-start").hidden=false;return}
+  S.name=n;S.dept=d;S.step=1;save();go()};
+// pre-quiz
+function renderPre(){const i=S.pre.length;if(i>=Q.length){S.preDone=true;save();go();return}
+  const q=Q[i];$("pre-c").textContent=`Ερώτηση ${i+1} από ${Q.length}`;$("pre-q").textContent=q.q;
+  if(!S.preOrder)S.preOrder=Q.map(()=>shuffle([0,1,2,3]));
+  const opts=S.preOrder[i].map((k,j)=>`<button class="opt" data-k="${k}"><span class="tag">${"ΑΒΓΔ"[j]}.</span>${esc(q.o[k][0])}</button>`).join("")+`<button class="opt idk" data-k="-1">Δεν ξέρω</button>`;
+  $("pre-o").innerHTML=opts;
+  $("pre-o").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+    $("pre-o").querySelectorAll(".opt").forEach(x=>x.disabled=true);b.classList.add("chosen");
+    S.pre.push(k>=0&&q.o[k][1]===1?1:0);save();setTimeout(renderPre,350)})}
+$("b-toslides").onclick=()=>{S.step=2;save();go()};
+// slides
+function renderSlide(){const i=S.slide;if(!S.seen.includes(i))S.seen.push(i);save();
+  $("sl").innerHTML=SLIDES[i];$("sl-c").textContent=`Διαφάνεια ${i+1} από ${SLIDES.length}`;
+  const left=SLIDES.length-S.seen.length;$("sl-left").textContent=left?`Απομένουν ${left}`:"Τις είδατε όλες ✔";
+  $("sl-bar").style.width=pct(S.seen.length,SLIDES.length)+"%";
+  $("sl-prev").disabled=i===0;$("sl-next").disabled=i===SLIDES.length-1;
+  $("sl-th").innerHTML=SLIDES.map((_,k)=>`<button class="${k===i?"cur":S.seen.includes(k)?"seen":""}" data-k="${k}" aria-label="Διαφάνεια ${k+1}">${k+1}</button>`).join("");
+  $("sl-th").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.slide=+b.dataset.k;renderSlide()});
+  const all=S.seen.length===SLIDES.length;$("b-topost").disabled=!all;$("sl-hint").hidden=all;
+  if(S.postFirst!==null){$("b-topost").textContent="Στην ολοκλήρωση"}}
+$("sl-prev").onclick=()=>{if(S.slide>0){S.slide--;renderSlide()}};
+$("sl-next").onclick=()=>{if(S.slide<SLIDES.length-1){S.slide++;renderSlide()}};
+document.addEventListener("keydown",e=>{if(S.step!==2||$("v-slides").hidden)return;if(e.key==="ArrowRight")$("sl-next").click();if(e.key==="ArrowLeft")$("sl-prev").click()});
+$("b-topost").onclick=()=>{if(S.postFirst!==null){S.step=4;save();go();return}S.step=3;startPost();save();go()};
+// post-quiz
+function startPost(){S.postOrder=shuffle(Q.map((_,i)=>i)).map(i=>({i,o:shuffle([0,1,2,3])}));S.post=[]}
+function renderPost(){const n=S.post.length;$("post-v").hidden=true;$("post-n").hidden=true;
+  if(n>=Q.length){finishPost();return}
+  const it=S.postOrder[n],q=Q[it.i];$("post-c").textContent=`Ερώτηση ${n+1} από ${Q.length}`;$("post-q").textContent=q.q;
+  $("post-o").innerHTML=it.o.map((k,j)=>`<button class="opt" data-k="${k}"><span class="tag">${"ΑΒΓΔ"[j]}.</span>${esc(q.o[k][0])}<span class="ex" hidden>${esc(q.o[k][2])}</span></button>`).join("");
+  $("post-o").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=q.o[k][1]===1;
+    $("post-o").querySelectorAll(".opt").forEach(x=>{x.disabled=true;x.querySelector(".ex").hidden=false;if(q.o[+x.dataset.k][1]===1)x.classList.add("right")});
+    if(!ok)b.classList.add("wrong");
+    S.post.push({i:it.i,k,ok:ok?1:0});save();
+    $("post-v").hidden=false;$("post-v").className="verdict "+(ok?"ok":"no");$("post-v").textContent=ok?"✔ Σωστά!":"✘ Όχι ακριβώς – δείτε τη σωστή απάντηση με πράσινο.";
+    $("post-n").hidden=false;$("post-n").textContent=S.post.length>=Q.length?"Δείτε το αποτέλεσμα":"Επόμενη ερώτηση";$("post-n").focus()})}
+$("post-n").onclick=()=>renderPost();
+function finishPost(){const sc=S.post.reduce((a,x)=>a+x.ok,0);
+  if(S.postFirst===null){S.postFirst={score:sc,ans:S.post.slice()};S.doneAt=new Date().toISOString()} else S.retries++;
+  S.lastPost=S.post.slice();S.step=4;save();go()}
+// done
+function fmt(d){const p=n=>String(n).padStart(2,"0");return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`}
+function msg(){const a=S.pre.reduce((x,y)=>x+y,0),b=S.postFirst.score,x=pct(a,Q.length),y=pct(b,Q.length),z=y-x;
+  const pr=z>0?`+${z}`:z<0?`−${-z}`:"0";
+  let m=`✅ ΟΛΟΚΛΗΡΩΣΗ ΕΚΠΑΙΔΕΥΣΗΣ\nΘέμα: ${TOPIC}\nΌνομα: ${S.name}\nΤμήμα: ${S.dept}\nΑρχικό κουίζ (πριν): ${a}/${Q.length} (${x}%)\nΠαρουσίαση: ${S.seen.length}/${SLIDES.length} διαφάνειες ✔\nΤελικό κουίζ (μετά): ${b}/${Q.length} (${y}%)\nΠρόοδος: ${pr} μονάδες\nΑποτέλεσμα: ${y>=PASS?"✔ Επιτυχία":"⚠️ Κάτω από 65% – χρειάζεται συνάντηση με συντονιστή εκπαιδεύσεων"}\n`;
+  if(S.retries>0)m+=`Επαναλήψεις: ${S.retries}\n`;
+  m+=`Ολοκλήρωση: ${fmt(new Date(S.doneAt))}`;return {m,x,y,z}}
+function renderDone(){const {m,x,y,z}=msg();
+  $("d-b1").style.width=x+"%";$("d-b2").style.width=y+"%";$("d-p1").textContent=x+"%";$("d-p2").textContent=y+"%";
+  $("d-prog").textContent=x===100?"Ήξερες ήδη όλες τις απαντήσεις!":z>0?`Πρόοδος: +${z} μονάδες`:z<0?`Πρόοδος: −${-z} μονάδες`:"Πρόοδος: χωρίς αλλαγή";
+  $("d-res").innerHTML=y>=PASS?`<div class="good">🎉 <b>Μπράβο!</b> Ολοκληρώσατε την εκπαίδευση με επιτυχία.</div>`
+   :`<div class="warn" role="alert">⚠️ <b>Το αποτέλεσμά σας είναι κάτω από 65%.</b> Παρακαλούμε μιλήστε με τον <b>Κωνσταντίνο Κακονικό</b>, υπεύθυνο συντονιστή εκπαιδεύσεων, για επιπλέον εκπαίδευση. Δεν είναι κακό – είναι για να νιώθετε σίγουροι στο ταμείο.</div>`;
+  $("d-msg").textContent=m;
+  const ans=S.lastPost||S.postFirst.ans;
+  $("d-rev").innerHTML=ans.map((a,n)=>{const q=Q[a.i],r=q.o.find(o=>o[1]===1);
+    return `<div class="rev"><b>${n+1}. ${esc(q.q)}</b><br>${a.ok?'<span class="pill g">Σωστό</span>':'<span class="pill r">Λάθος</span>'} Απαντήσατε: ${esc(q.o[a.k][0])}${a.ok?"":`<br>Σωστή απάντηση: <b>${esc(r[0])}</b>`}<br><span class="muted"><i>${esc(r[2])}</i></span></div>`}).join("")}
+$("b-copy").onclick=async()=>{const t=$("d-msg").textContent;let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+  if(!ok){const r=document.createRange();r.selectNodeContents($("d-msg"));const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand("copy")}catch(e){}}
+  $("copied").hidden=false;if(!ok)$("copied").textContent="Το κείμενο επιλέχθηκε – πατήστε Αντιγραφή από το μενού του κινητού."};
+$("b-rewatch").onclick=()=>{S.step=2;S.slide=0;save();go()};
+$("b-retry").onclick=()=>{S.step=3;startPost();save();go()};
+load();if(S.name){$("nm").value=S.name;$("dp").value=S.dept}go();
+</script>
+</body>
+</html>
