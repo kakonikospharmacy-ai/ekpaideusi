@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Εκπαίδευση φαρμακείου: Εκπτωτική πολιτική</title>
+<title>Εκπαίδευση Rx, Log & ΔΚΛ: Εκπτωτική πολιτική</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@600;700;800&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -95,19 +95,19 @@ pre.msg{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);b
 </head>
 <body>
 <div class="wrap">
-  <div class="demo">🧪 <b>DEMO για έλεγχο</b> – δεν έχει σταλεί ακόμα στο προσωπικό.</div>
   <div class="rail" id="rail"></div>
 
   <!-- 1. Στοιχεία -->
   <section id="v-start" class="panel stack">
-    <div class="eyebrow">Εκπαίδευση φαρμακείου</div>
+    <div class="eyebrow">Εκπαίδευση Rx, Log & ΔΚΛ</div>
     <h1>Εκπτωτική πολιτική φαρμακείου</h1>
     <p>Εκπαιδευτική παρουσίαση για την εκπτωτική μας πολιτική: τι έκπτωση δίνουμε στο ταμείο, σε καρτούχους και μη, ποια προϊόντα δεν έχουν έκπτωση και τι ισχύει στις έκτακτες παραγγελίες. Βασίζεται στη Διαδικασία 009-04 και στις Οδηγίες Ο1_009-04 και Ο02_102-02.</p>
     <p>Τα κουίζ είναι <b>αυτοαξιολόγηση</b>, όχι εξέταση. Η σειρά είναι: πρώτα ένα σύντομο κουίζ για να δούμε τι ξέρετε ήδη, μετά η παρουσίαση, μετά το ίδιο κουίζ ξανά για να φανεί η πρόοδός σας. Χρειάζονται περίπου 15 λεπτά.</p>
+    <p>Πριν από την ηλεκτρονική εκπαίδευση, ο <b>Λεωνίδας Καραπέτης</b> κάνει σε κάθε συνεργάτη μια σύντομη εισαγωγή (5–10 λεπτά) στη Διαδικασία 009-04 και στις Οδηγίες Ο1_009-04 και Ο02_102-02. Προθεσμία ολοκλήρωσης: <b>Τρίτη 8/12/2026</b>.</p>
     <div class="callout">Στο τέλος πατάτε <b>«Αντιγραφή μηνύματος»</b> και το επικολλάτε ως απάντηση στο thread της ανάρτησης στο <b>#εκπαίδευση</b>.</div>
     <div><label for="nm">Ονοματεπώνυμο</label><input type="text" id="nm" autocomplete="name" placeholder="π.χ. Μαρία Παπαδοπούλου"></div>
     <div><label for="dp">Τμήμα</label>
-      <select id="dp"><option value="">— Επιλέξτε —</option><option>Rx</option><option>Log</option><option>Lab</option><option>ΔΚΛ</option><option>E-Shop</option><option>Quality</option><option>Consult</option></select></div>
+      <select id="dp"><option value="">— Επιλέξτε —</option><option>Rx</option><option>Log</option><option>ΔΚΛ</option></select></div>
     <p class="err" id="e-start" hidden>Συμπληρώστε όνομα και επώνυμο και επιλέξτε τμήμα.</p>
     <div class="row"><button class="btn" id="b-start">Ξεκινάμε με το αρχικό κουίζ</button></div>
   </section>
@@ -170,10 +170,10 @@ pre.msg{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);b
 
 <script>
 const TOPIC="Εκπτωτική πολιτική φαρμακείου";
-const KEY="ekp-ekptotiki-politiki-v1";
+const KEY="ekp-ekptotiki-politiki-v2";
 const PASS=65;
 const SLIDES=[
-`<div class="eyebrow">Εκπαίδευση φαρμακείου</div><h1>Εκπτωτική πολιτική φαρμακείου</h1>
+`<div class="eyebrow">Εκπαίδευση Rx, Log & ΔΚΛ</div><h1>Εκπτωτική πολιτική φαρμακείου</h1>
 <p class="big">Όταν όλοι εφαρμόζουμε την ίδια πολιτική, ο πελάτης βλέπει ένα συνεπές φαρμακείο και εμείς δουλεύουμε με σιγουριά.</p>
 <div class="chips"><span>Διαδικασία 009-04</span><span>Οδηγία για Μάρκες Ο1_009-04</span><span>Οδηγία Έκτακτων Ο02_102-02</span></div>`,
 `<h2>4 κανόνες που ισχύουν πάντα</h2><ul class="big">
